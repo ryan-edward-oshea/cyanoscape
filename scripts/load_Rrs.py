@@ -93,7 +93,14 @@ def calculate_Rrs(output_folder,GER_dictionary,sites,n,r_factor=0.028,rho_plaque
         for i in range(0,n):
             Lw_dict[site].append(       np.array(GER_dictionary[f'{site}_{i+1} Water'][1] - r_factor*GER_dictionary[f'{site}_{i+1} Sky'][1]))
             spec_dict[site].append(     np.array(np.pi * np.array(GER_dictionary[f'{site}_{i+1} Spec'][1])/rho_plaque))
-            Rrs_dictionary[site].append(Lw_dict[site][i]/spec_dict[site][i])
+            Rrs_dictionary[site].append(
+                                        np.divide(
+                                            Lw_dict[site][i],
+                                            spec_dict[site][i],
+                                            out=np.full_like(Lw_dict[site][i], np.nan, dtype=float),
+                                            where=spec_dict[site][i] != 0,
+                                        )
+                                    )
             wavelengths =  GER_dictionary[f'{site}_{i+1} Water'][0]
         
         Lw   = np.median(  Lw_dict[site],axis=0)
