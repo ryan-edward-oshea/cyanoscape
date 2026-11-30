@@ -1,1 +1,8 @@
 .DS_Store
+old_
+retreived_products_dict_03_26_26.pickle
+TriOS_GER_SE_Rrs_dictionary_24_11_2026.pickle
+TriOS_GER_SE_Rrs_dictionary_24_11_2026_final.pickle
+*__pycache__*
+*plots*
+*.pickle*
